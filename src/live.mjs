@@ -53,8 +53,8 @@ export function handleHook(input, { dir = defaultDir(), now = new Date().toISOSt
   const [c] = fileComplaints([{ text: input.prompt, ts: now, project, sessionId }], { priorCounts: { [sessionId]: prior } });
   if (!c) return { stdout: "" };
   const append = { ...c, agent, project: input.cwd ? basename(input.cwd) : c.project, source: "live" };
-  const r = { append, stdout: JSON.stringify({ systemMessage: chatNotice(c.severity) }) };
-  if (readNotify(dir)) r.notify = notification(c.severity, { clickable });
+  const r = { append, stdout: JSON.stringify({ systemMessage: chatNotice(c.severity, agent) }) };
+  if (readNotify(dir)) r.notify = notification(c.severity, { clickable, agent });
   return r;
 }
 

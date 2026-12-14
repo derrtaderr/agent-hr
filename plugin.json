@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-hr",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Your coding agent files HR complaints when you rage-prompt it. A personnel file, incident reports and a letter from HR, all kept on your machine.",
   "license": "MIT",
   "author": { "name": "derrtaderr" },

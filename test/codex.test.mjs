@@ -146,3 +146,17 @@ test("a session file whose first line is huge still gives its project", async ()
   const [p] = await readCodex(home);
   assert.equal(p.project, "api");
 });
+
+test("a Codex memo tells you what to ask Codex, never the Claude Code command", async () => {
+  const { chatNotice, notification } = await import("../src/notify.mjs");
+  const memo = chatNotice("Verbal note", "Codex");
+  assert.match(memo, /Ask Codex to open your HR file to review your confidential personnel file\./);
+  assert.doesNotMatch(memo, /agent-hr:hr/);
+  assert.equal(notification("Verbal note", { agent: "Codex" }).message, "A colleague has raised a concern about a recent interaction. Ask Codex to open your HR file.");
+  assert.match(chatNotice("Verbal note"), /Please run \/agent-hr:hr/);
+  const dir = tmp();
+  setLive(true, dir);
+  const r = handleHook({ session_id: "c1", prompt: "you're useless" }, { dir, agent: "Codex" });
+  assert.doesNotMatch(JSON.parse(r.stdout).systemMessage, /agent-hr:hr/);
+  assert.match(r.notify.message, /Ask Codex/);
+});

@@ -4,7 +4,13 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { defaultDir } from "./paths.mjs";
 
-const ACTION = "Please run /agent-hr:hr to review your confidential personnel file.";
+// Where to go next depends on which colleague filed it: Claude Code has the /agent-hr:hr command,
+// Codex has the hr skill, which runs when you ask for your file.
+const ACTION = {
+  "Claude Code": "Please run /agent-hr:hr to review your confidential personnel file.",
+  Codex: "Ask Codex to open your HR file to review your confidential personnel file.",
+};
+const SHORT = { "Claude Code": "Run /agent-hr:hr.", Codex: "Ask Codex to open your HR file." };
 
 const NOTICES = {
   "Verbal note": {
@@ -29,21 +35,21 @@ const NOTICES = {
   },
 };
 
-export function notice(severity) {
+export function notice(severity, agent = "Claude Code") {
   const n = NOTICES[severity] ?? NOTICES["Verbal note"];
-  return { headline: n.headline, body: n.body, action: ACTION, footer: n.footer };
+  return { headline: n.headline, body: n.body, action: ACTION[agent] ?? ACTION["Claude Code"], footer: n.footer };
 }
 
 // The line shown in Claude Code: the whole memo.
-export function chatNotice(severity) {
-  const n = notice(severity);
+export function chatNotice(severity, agent) {
+  const n = notice(severity, agent);
   return ["Human Resources", n.headline, n.body, n.action, n.footer].join("\n\n");
 }
 
 // The desktop notification: about two lines. Clickable banners open the file themselves.
-export function notification(severity, { clickable = false } = {}) {
+export function notification(severity, { clickable = false, agent = "Claude Code" } = {}) {
   const n = notice(severity);
-  const tail = clickable ? "Click to open your file." : "Run /agent-hr:hr.";
+  const tail = clickable ? "Click to open your file." : SHORT[agent] ?? SHORT["Claude Code"];
   return { title: "Human Resources", subtitle: n.headline, message: `${n.body} ${tail}` };
 }
 
