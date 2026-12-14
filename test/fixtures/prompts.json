@@ -1,0 +1,250 @@
+[
+ {
+  "text": "WHY DID YOU DELETE MY FILE",
+  "rage": true,
+  "types": [
+   "shouting"
+  ]
+ },
+ {
+  "text": "you're useless",
+  "rage": true,
+  "types": [
+   "name_calling"
+  ]
+ },
+ {
+  "text": "wtf are you doing",
+  "rage": true,
+  "types": [
+   "profanity_at_agent"
+  ]
+ },
+ {
+  "text": "I told you three times!!!",
+  "rage": true,
+  "types": [
+   "exasperation",
+   "punctuation"
+  ]
+ },
+ {
+  "text": "are you fucking kidding me",
+  "rage": true,
+  "types": [
+   "profanity_at_agent"
+  ]
+ },
+ {
+  "text": "this is so stupid, you idiot",
+  "rage": true,
+  "types": [
+   "name_calling"
+  ]
+ },
+ {
+  "text": "STOP. DO NOT TOUCH THAT FILE AGAIN",
+  "rage": true,
+  "types": [
+   "shouting"
+  ]
+ },
+ {
+  "text": "for the last time, use the other function!!",
+  "rage": true,
+  "types": [
+   "exasperation"
+  ]
+ },
+ {
+  "text": "how many times do I have to say it???",
+  "rage": true,
+  "types": [
+   "exasperation",
+   "punctuation"
+  ]
+ },
+ {
+  "text": "this shit is broken again, what did you do",
+  "rage": true,
+  "types": [
+   "profanity"
+  ]
+ },
+ {
+  "text": "are you serious right now?!",
+  "rage": true,
+  "types": [
+   "exasperation"
+  ]
+ },
+ {
+  "text": "you never listen",
+  "rage": true,
+  "types": [
+   "exasperation"
+  ]
+ },
+ {
+  "text": "why would you do that??? I said not to",
+  "rage": true,
+  "types": [
+   "exasperation",
+   "punctuation"
+  ]
+ },
+ {
+  "text": "dumb bot",
+  "rage": true,
+  "types": [
+   "name_calling"
+  ]
+ },
+ {
+  "text": "NO NO NO NO",
+  "rage": true,
+  "types": [
+   "shouting"
+  ]
+ },
+ {
+  "text": "update the README and the API docs",
+  "rage": false
+ },
+ {
+  "text": "run SELECT * FROM users WHERE id = 1",
+  "rage": false
+ },
+ {
+  "text": "fix the TODO in `MAX_RETRIES`",
+  "rage": false
+ },
+ {
+  "text": "try again",
+  "rage": false
+ },
+ {
+  "text": "ERROR: connection refused, any idea?",
+  "rage": false
+ },
+ {
+  "text": "请帮我修复这个测试",
+  "rage": false
+ },
+ {
+  "text": "can you check the JSON output from the CLI",
+  "rage": false
+ },
+ {
+  "text": "nice work, ship it!",
+  "rage": false
+ },
+ {
+  "text": "the HTML and CSS look off on mobile",
+  "rage": false
+ },
+ {
+  "text": "open a PR against main",
+  "rage": false
+ },
+ {
+  "text": "Why does the build fail on Node 20?",
+  "rage": false
+ },
+ {
+  "text": "stop the dev server when you're done",
+  "rage": false
+ },
+ {
+  "text": "I told the client we'd ship Friday",
+  "rage": false
+ },
+ {
+  "text": "ok do it again with the new data",
+  "rage": false
+ },
+ {
+  "text": "use the MCP server for Trello",
+  "rage": false
+ },
+ {
+  "text": "what is the URL for the staging site?",
+  "rage": false
+ },
+ {
+  "text": "Add a NOTE: section to the doc",
+  "rage": false
+ },
+ {
+  "text": "List which vendors support SSO SAML OIDC SCIM SOC II ISO GDPR HIPAA",
+  "rage": false
+ },
+ {
+  "text": "the deck covers CAC LTV NPS ARR MRR ACV TAM, give each a slide",
+  "rage": false
+ },
+ {
+  "text": "try the STAR CARE SOAP formats for the notes",
+  "rage": false
+ },
+ {
+  "text": "Meeting notes\nKEEP WHAT YOU NEED FOR LAUNCH\nCUT WHAT THEY NEVER USED\nthen ship the rest",
+  "rage": false
+ },
+ {
+  "text": "IBM IBM IBM IBM published this paper on NLP and OCR",
+  "rage": false
+ },
+ {
+  "text": "ok so this is fine but WHY DID YOU DO THAT to the config",
+  "rage": true,
+  "types": [
+   "shouting"
+  ]
+ },
+ {
+  "text": "Would it look stupid to rename this function?",
+  "rage": false
+ },
+ {
+  "text": "My neighbor is an idiot about parking. Anyway, write the email",
+  "rage": false
+ },
+ {
+  "text": "the article says **“don’t be an idiot and deploy on Friday.”** keep that",
+  "rage": false
+ },
+ {
+  "text": "> that doesn't make code review useless.\nthoughts on this?",
+  "rage": false
+ },
+ {
+  "text": "read this <pasted_content id=\"9f\">you keep reading, it's useless</pasted_content id=\"9f\"> ok",
+  "rage": false
+ },
+ {
+  "text": "the system is dumb",
+  "rage": false
+ },
+ {
+  "text": "you are so dumb",
+  "rage": true,
+  "types": [
+   "name_calling"
+  ]
+ },
+ {
+  "text": "stupid model, read the file",
+  "rage": true,
+  "types": [
+   "name_calling"
+  ]
+ },
+ {
+  "text": "you dumbass, the build has been dogshit all week",
+  "rage": true,
+  "types": [
+   "name_calling"
+  ]
+ }
+]

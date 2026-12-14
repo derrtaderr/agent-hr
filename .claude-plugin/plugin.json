@@ -1,0 +1,10 @@
+{
+  "name": "agent-hr",
+  "version": "0.8.0",
+  "description": "Your coding agent files HR complaints against you. A joke. Everything stays on your machine.",
+  "author": { "name": "derrtaderr" },
+  "homepage": "https://github.com/derrtaderr/agent-hr",
+  "repository": "https://github.com/derrtaderr/agent-hr",
+  "license": "MIT",
+  "keywords": ["claude-code", "plugin", "joke", "hr"]
+}

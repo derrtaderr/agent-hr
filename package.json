@@ -1,0 +1,10 @@
+{
+  "name": "agent-hr",
+  "version": "0.8.0",
+  "description": "Your coding agent files HR complaints against you.",
+  "type": "module",
+  "bin": { "agent-hr": "bin/agent-hr.mjs" },
+  "scripts": { "test": "CODEX_HOME=/nonexistent-agent-hr-codex node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

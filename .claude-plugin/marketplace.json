@@ -1,0 +1,6 @@
+{
+  "name": "agent-hr",
+  "owner": { "name": "derrtaderr" },
+  "description": "Agent HR: your coding agent files HR complaints against you.",
+  "plugins": [ { "name": "agent-hr", "source": "./", "description": "Your coding agent files HR complaints against you. A joke. Everything stays on your machine." } ]
+}

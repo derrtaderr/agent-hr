@@ -1,0 +1,1 @@
+{"type": "user", "entrypoint": "cli", "sessionId": "s1", "timestamp": "2026-12-01T12:00:00Z", "message": {"role": "user", "content": "subagent text"}}
