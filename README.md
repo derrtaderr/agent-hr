@@ -83,13 +83,25 @@ Complaints escalate within a session, from a verbal note to a written warning to
 
 ## Live complaints
 
-Turn on live mode and HR files complaints as they happen.
+Turn on live mode and HR files complaints as they happen. When a prompt crosses the line, HR files the complaint right away and waits. Your colleague finishes the work first. Then you get a memo from HR.
+
+**In Claude Code**, one command:
 
 ```
 /agent-hr:hr live on
 ```
 
-When a prompt crosses the line, HR files the complaint right away and waits. Your colleague finishes the work first. Then you get a memo from HR in Claude Code.
+**In Codex**, three steps:
+
+1. Ask Codex to turn on Agent HR live mode. Its `hr` skill runs `agent-hr codex on`, which adds Agent HR's two hooks to your own `~/.codex/hooks.json`, beside any hooks you already have. (Codex does not run hooks from inside a plugin folder, so they have to live there.)
+2. Type `/hooks` in Codex. Codex reviews new hooks before it runs them, so approve both of Agent HR's:
+   - **UserPromptSubmit**, `hooks/live.mjs --agent codex`. It runs when you send a prompt and files a complaint if the prompt crosses the line.
+   - **Stop**, `hooks/stop.mjs --agent codex`. It runs when Codex finishes its turn and delivers the memo and the desktop notification.
+3. Send a prompt you would never send a coworker, and wait for Codex to finish.
+
+To turn it off, ask Codex to turn off Agent HR live mode (`agent-hr codex off`). It removes only those two hooks.
+
+The memo looks like this:
 
 ```
 Human Resources
@@ -103,6 +115,8 @@ Please run /agent-hr:hr to review your confidential personnel file.
 Discretion is appreciated.
 ```
 
+In Codex the memo says to ask Codex to open your HR file instead.
+
 You also get a desktop notification (macOS and Linux). Both get worse with each complaint in a session.
 
 On a Mac with [terminal-notifier](https://github.com/julienXX/terminal-notifier) installed (`brew install terminal-notifier`), clicking the notification opens your personnel file. HR refiles your paperwork in the background as soon as a complaint comes in, so the envelope is waiting when you click.
@@ -114,7 +128,7 @@ On a Mac with [terminal-notifier](https://github.com/julienXX/terminal-notifier)
 | Formal complaint | We need to talk. |
 | HR investigation | Please keep this confidential. Please do not delete any files. |
 
-The memo is shown to you only. It is never added to the model's context, so it does not change how Claude answers you. Live mode never blocks or slows a prompt.
+The memo is shown to you only. It is never added to the model's context, so it does not change how your agent answers you. Live mode never blocks or slows a prompt.
 
 ## Commands
 
@@ -126,7 +140,11 @@ The memo is shown to you only. It is never added to the model's context, so it d
 | `/agent-hr:hr --since 2026-12-01` | Only review prompts sent since a date |
 | `agent-hr codex on` / `off` / `status` | Live complaints in Codex (in Codex, ask the `hr` skill) |
 
-**Live complaints in Codex.** Codex does not run hooks from inside a plugin folder, so `agent-hr codex on` adds Agent HR's two hooks to your own `~/.codex/hooks.json`, beside any hooks you already have, and `off` takes only those two back out. Codex reviews new hooks before it runs them: after `codex on`, open Codex, type `/hooks` and approve both. From then on HR waits for Codex to finish the work, the same as in Claude Code. The hooks point at the installed plugin's folder, which changes with each version, so after updating the plugin run `codex on` again and approve the hooks once more.
+## Updating
+
+In Claude Code, run `/plugin marketplace update agent-hr`, then reinstall with `/plugin install agent-hr@agent-hr`.
+
+In Codex, run `codex plugin marketplace upgrade agent-hr` and `codex plugin add agent-hr@agent-hr`. Codex's hooks point at the installed plugin's folder, which changes with each version, so then ask Codex to turn on Agent HR live mode again and approve the two hooks in `/hooks` once more.
 
 From a terminal, `agent-hr --text` prints the whole file, worst incidents included, without opening a browser.
 
