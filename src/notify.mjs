@@ -1,6 +1,7 @@
 // Desktop notifications, written the way real HR writes: vague, and worse with each severity.
 // The text is fixed copy, never anything the user typed. On by default when live mode is on.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import { privateDir, writePrivate } from "./private.mjs";
 import { join } from "node:path";
 import { defaultDir } from "./paths.mjs";
 
@@ -95,6 +96,6 @@ export function readNotify(dir = defaultDir()) {
 }
 
 export function setNotify(on, dir = defaultDir()) {
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "config.json"), JSON.stringify({ ...readConfig(dir), notify: Boolean(on) }, null, 2) + "\n");
+  privateDir(dir);
+  writePrivate(join(dir, "config.json"), JSON.stringify({ ...readConfig(dir), notify: Boolean(on) }, null, 2) + "\n");
 }

@@ -153,7 +153,7 @@ From a terminal, `agent-hr --text` prints the whole file, worst incidents includ
 Agent HR reads everything you have typed into Claude Code and Codex, so it was built to keep all of it on your machine.
 
 - No network calls, no accounts, no telemetry, no model calls. Detection is a set of rules, and the complaints come from templates.
-- Your file is written to `~/.agent-hr/`. The only other file it ever writes is `~/.codex/hooks.json`, and only when you run `agent-hr codex on`.
+- Your file is written to `~/.agent-hr/`, locked so only your user account can open it (the folder is `700`, every file in it `600`, and running any version from 0.8.2 on locks a folder an older version left open). The only other file it ever writes is `~/.codex/hooks.json`, and only when you run `agent-hr codex on`.
 - The `/agent-hr:hr` command only reports your standing and count back to Claude. Prompt text never goes into the conversation.
 - The pink slip never contains prompt text, so it is safe to screenshot.
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Agent HR live hook (UserPromptSubmit). Files the complaint; the memo waits for hooks/stop.mjs.
 // Always exits 0 and never blocks the prompt.
-import { appendFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { spawn } from "node:child_process";
 import { handleHook, defaultDir, savePending } from "../src/live.mjs";
+import { privateDir, appendPrivate } from "../src/private.mjs";
 import { notifyCommand, findTerminalNotifier, clickCommand } from "../src/notify.mjs";
 import { fileURLToPath } from "node:url";
 
@@ -19,8 +19,8 @@ process.stdin.on("end", () => {
     const terminalNotifier = process.platform === "darwin" ? findTerminalNotifier() : null;
     const r = handleHook(JSON.parse(raw), { dir, agent, clickable: Boolean(terminalNotifier) });
     if (r.append) {
-      mkdirSync(dir, { recursive: true });
-      appendFileSync(join(dir, "complaints.jsonl"), JSON.stringify(r.append) + "\n");
+      privateDir(dir);
+      appendPrivate(join(dir, "complaints.jsonl"), JSON.stringify(r.append) + "\n");
     }
     const quiet = process.env.AGENT_HR_NO_DESKTOP;
     // Rebuild the personnel file in the background so a click opens it at once.

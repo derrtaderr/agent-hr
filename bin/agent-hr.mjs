@@ -8,7 +8,7 @@ import { installCodexHooks, removeCodexHooks, codexHooks } from "../src/codex-ho
 import { DEFAULT_CODEX_HOME } from "../src/read-codex.mjs";
 import { fileURLToPath } from "node:url";
 import { renderFile, renderLetter } from "../src/render.mjs";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { privateDir, writePrivate } from "../src/private.mjs";
 import { join, dirname } from "node:path";
 import { userInfo } from "node:os";
 import { spawn } from "node:child_process";
@@ -85,10 +85,10 @@ if (args.text) {
     } catch {}
   }
   const full = { ...result, employee };
-  mkdirSync(args.out, { recursive: true });
+  privateDir(args.out);
   const index = join(args.out, "index.html");
-  writeFileSync(index, renderFile(full));
-  writeFileSync(join(args.out, "letter.html"), renderLetter(full));
+  writePrivate(index, renderFile(full));
+  writePrivate(join(args.out, "letter.html"), renderLetter(full));
   process.stdout.write(`${result.verdict.standing}. HR would have called you ${result.verdict.count} ${result.verdict.count === 1 ? "time" : "times"}.\nYour personnel file: ${index}\n`);
   if (args.open) {
     const cmd = process.platform === "darwin" ? "open" : process.platform === "win32" ? "cmd" : "xdg-open";

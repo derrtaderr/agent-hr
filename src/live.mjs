@@ -1,7 +1,8 @@
 // Live mode: the UserPromptSubmit hook files a complaint the moment a rage prompt is sent, and HR
 // holds the memo until the agent finishes the work; the Stop hook delivers it.
 // Off unless ~/.agent-hr/config.json says {"live": true}. Never blocks, never adds to the model's context.
-import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from "node:fs";
+import { readFileSync, unlinkSync } from "node:fs";
+import { privateDir, writePrivate } from "./private.mjs";
 import { join, basename } from "node:path";
 import { fileComplaints } from "./complaints.mjs";
 import { defaultDir } from "./paths.mjs";
@@ -18,12 +19,12 @@ export function readLive(dir = defaultDir()) {
 }
 
 export function setLive(on, dir = defaultDir()) {
-  mkdirSync(dir, { recursive: true });
+  privateDir(dir);
   let config = {};
   try {
     config = JSON.parse(readFileSync(join(dir, "config.json"), "utf8"));
   } catch {}
-  writeFileSync(join(dir, "config.json"), JSON.stringify({ ...config, live: Boolean(on) }, null, 2) + "\n");
+  writePrivate(join(dir, "config.json"), JSON.stringify({ ...config, live: Boolean(on) }, null, 2) + "\n");
 }
 
 export function readLog(dir = defaultDir()) {
@@ -62,8 +63,9 @@ export function handleHook(input, { dir = defaultDir(), now = new Date().toISOSt
 const pendingFile = (sessionId, dir) => join(dir, "pending", `${String(sessionId).replace(/[^\w-]/g, "_")}.json`);
 
 export function savePending(sessionId, notice, dir = defaultDir()) {
-  mkdirSync(join(dir, "pending"), { recursive: true });
-  writeFileSync(pendingFile(sessionId, dir), JSON.stringify(notice));
+  privateDir(dir);
+  privateDir(join(dir, "pending"));
+  writePrivate(pendingFile(sessionId, dir), JSON.stringify(notice));
 }
 
 export function takePending(sessionId, dir = defaultDir()) {
